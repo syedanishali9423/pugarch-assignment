@@ -1,0 +1,6 @@
+[
+ {"id":1,"name":"Asha Patil","department":"Engineering","salary":60000,"email":"asha@example.com"},
+ {"id":2,"name":"Ravi Kumar","department":"HR","salary":45000,"email":"ravi@example.com"},
+ {"id":3,"name":"Neha Singh","department":"Engineering","salary":75000,"email":"neha@example.com"},
+ {"id":4,"name":"Om Deshmukh","department":"Finance","salary":52000,"email":"om@example.com"}
+]

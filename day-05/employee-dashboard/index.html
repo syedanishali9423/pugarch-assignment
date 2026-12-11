@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Employee Dashboard</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;color:#222}
+ main{max-width:960px;margin:auto;padding:16px} h1{margin-top:0}
+ .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px} input,select,button{padding:8px;border:1px solid #bbb;border-radius:6px}
+ button{background:#0d6efd;color:#fff;border:0;cursor:pointer} button.danger{background:#dc3545} button.alt{background:#6c757d}
+ table{width:100%;border-collapse:collapse;background:#fff} th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+ form{background:#fff;padding:12px;border-radius:8px;margin-bottom:12px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+ #details{background:#fff;padding:12px;border-radius:8px;margin-top:12px} .err{color:#dc3545}
+</style></head>
+<body><main>
+<h1>Employee Dashboard</h1>
+<form id="form"><input type="hidden" id="id"><input id="name" placeholder="Name" required><input id="department" placeholder="Department" required>
+<input id="salary" type="number" placeholder="Salary" required min="0"><input id="email" type="email" placeholder="Email" required>
+<button type="submit" id="saveBtn">Add</button><button type="button" class="alt" id="resetBtn">Clear</button></form>
+<p class="err" id="error"></p>
+<div class="bar"><input id="search" placeholder="Search name"><select id="filter"><option value="">All departments</option></select>
+<select id="sort"><option value="name">Sort: Name</option><option value="salary">Sort: Salary</option></select></div>
+<table><thead><tr><th>Name</th><th>Department</th><th>Salary</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="details" hidden></div>
+</main><script type="module" src="app.js"></script></body></html>
