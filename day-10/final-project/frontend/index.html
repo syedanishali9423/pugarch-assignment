@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hygiene Risk Predictor</title>
+<style>body{font-family:system-ui;max-width:420px;margin:24px auto;padding:0 12px}label{display:block;margin:8px 0 2px}input{width:100%;padding:8px;box-sizing:border-box}
+button{margin-top:14px;padding:10px;width:100%;background:#0d6efd;color:#fff;border:0;border-radius:6px}#out{margin-top:14px;padding:12px;border-radius:6px;font-weight:600}.High{background:#f8d7da}.Low{background:#d1e7dd}</style></head>
+<body><h2>Hygiene Risk Predictor</h2><form id="f"></form><div id="out"></div>
+<script>
+const fields={cleanliness_score:5,odor_score:5,waste_level:50,complaints:3,footfall:500,hours_since_cleaning:6};
+const f=document.getElementById("f");
+f.innerHTML=Object.entries(fields).map(([k,v])=>`<label>${k.replaceAll("_"," ")}</label><input name="${k}" type="number" step="any" value="${v}" required>`).join("")+'<button>Predict</button>';
+f.onsubmit=async e=>{e.preventDefault();const out=document.getElementById("out");
+ const body=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,Number(v)]));
+ try{const r=await fetch("http://localhost:5000/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const d=await r.json();if(!r.ok)throw new Error(d.error);out.className=d.risk;out.textContent=`Risk: ${d.risk} (probability ${d.probability})`;}
+ catch(err){out.className="";out.textContent="Error: "+err.message+" (is backend running?)";}};
+</script></body></html>

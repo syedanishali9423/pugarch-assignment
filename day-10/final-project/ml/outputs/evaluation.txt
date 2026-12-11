@@ -1,0 +1,14 @@
+LogisticRegression: cv_f1=0.937 test_f1=0.933
+DecisionTree: cv_f1=0.901 test_f1=0.931
+RandomForest: cv_f1=0.932 test_f1=0.949
+
+BEST: RandomForest
+
+              precision    recall  f1-score   support
+
+         Low       0.94      0.97      0.95        30
+        High       0.97      0.93      0.95        30
+
+    accuracy                           0.95        60
+   macro avg       0.95      0.95      0.95        60
+weighted avg       0.95      0.95      0.95        60
