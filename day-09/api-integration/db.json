@@ -1,0 +1,12 @@
+{
+  "facilities": [
+    {"id": 1, "name": "Block A Restroom", "location": "Pune", "hygieneScore": 42},
+    {"id": 2, "name": "Canteen", "location": "Nagpur", "hygieneScore": 81},
+    {"id": 3, "name": "Block B Restroom", "location": "Mumbai", "hygieneScore": 35}
+  ],
+  "inspections": [
+    {"id": 1, "facilityId": 1, "score": 40, "notes": "Dirty floor", "inspectedOn": "2026-10-01"},
+    {"id": 2, "facilityId": 1, "score": 45, "notes": "Improved", "inspectedOn": "2026-11-01"},
+    {"id": 3, "facilityId": 2, "score": 85, "notes": "Good", "inspectedOn": "2026-10-05"}
+  ]
+}
